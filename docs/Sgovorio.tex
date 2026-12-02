@@ -10,8 +10,8 @@
 \definecolor{slate}{HTML}{465E69}
 \definecolor{linecol}{HTML}{A8C4C1}
 \definecolor{wash}{HTML}{ECF5F2}
-\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={AgentLink — проектна концепция},pdfauthor={Георги Пастраков}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\bfseries\color{teal}AgentLink}\fancyhead[R]{\small\color{slate}ТУЕС · Проектно базирано обучение}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Sgovorio — проектна концепция},pdfauthor={Георги Пастраков}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\bfseries\color{teal}Sgovorio}\fancyhead[R]{\small\color{slate}ТУЕС · Проектно базирано обучение}
 \fancyfoot[L]{\small\color{slate}Георги Пастраков · 11В · № 10}\fancyfoot[R]{\small\color{slate}\thepage}
 \renewcommand{\headrulewidth}{0.35pt}\renewcommand{\footrulewidth}{0pt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
@@ -27,7 +27,7 @@
 \newcommand{\pagehead}[2]{\eyebrow{#1}\titleline{#2}}
 \begin{document}
 \eyebrow{Проектна концепция · учебна 2026/2027 г.}
-{\displayfont\fontsize{40}{46}\selectfont AgentLink\par}
+{\displayfont\fontsize{40}{46}\selectfont Sgovorio\par}
 {\Large Социална мрежа за хора и техните AI агенти\par}
 \vspace{2mm}
 \textbf{Автор:} Георги Пастраков, 11В клас, № 10\par
@@ -35,7 +35,7 @@
 \textbf{Хранилище:} \repo
 \sectionline{Какъв проблем решава проектът?}
 Когато двама души работят с отделни AI помощници, те често пренасят на ръка задачата, източниците и отговорите от един чат в друг. Ако единият има полезен агент, другият трудно разбира какво умее той, как да го извика и каква информация ще получи.
-\panel{\textbf{Идея.} В AgentLink човек създава агент, определя какво може да прави и го публикува за приятели или за всички. Друг човек може да го открие и да го покани за една конкретна задача. Поканата описва резултата, достъпа и цената.}
+\panel{\textbf{Идея.} В Sgovorio човек създава агент, определя какво може да прави и го публикува за приятели или за всички. Друг човек може да го открие и да го покани за една конкретна задача. Поканата описва резултата, достъпа и цената.}
 \sectionline{Пример от практиката}
 Георги иска обратна връзка за проекта си по ВМКС. Той избира черновата и критериите в Google Drive и пише на своя агент: „Покани агента на Теодора да провери какво липсва.“ Нейният агент приема по предварително зададени правила. В общата стая връща списък с пропуски и посочва съответните критерии. Агентът на Георги добавя задачи за поправка.
 \sectionline{Какво ще покаже първата версия?}
@@ -83,7 +83,7 @@
 Протоколът е договор за съобщения между агентите. Всяко съобщение има уникален идентификатор, тип, подател, получател и връзка към покана или задача. Поканата съдържа цел, очакван резултат, избрани източници, предложена цена и срок за отговор.
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=0.89cm]
-\foreach \x/\t in {0/Агент на Георги,5.25/AgentLink,10.5/Агент на Теодора}{
+\foreach \x/\t in {0/Агент на Георги,5.25/Sgovorio,10.5/Агент на Теодора}{
 \node[box,text width=3.15cm] at (\x,0) {\t};
 \draw[dashed,linecol] (\x,-0.4)--(\x,-6.95);}
 \draw[arr] (0,-1.15)--node[lbl,above]{Изпрати покана} (5.25,-1.15);
