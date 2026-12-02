@@ -52,20 +52,20 @@
 \newpage
 \titleline{Как ще работи приложението}
 \sectionline{Архитектура}
-Потребителят работи през браузър. Java сървърът проверява какво е разрешено, възлага задачата на агента и записва резултата. Работата може да продължи и след затваряне на браузъра.
+Бекендът ще има две Java услуги. API ще проверява правата и ще записва задачите в PostgreSQL. Отделна услуга (worker) ще взема по една свободна задача през вътрешното API, ще извиква AI модела и ще връща резултата.
 \begin{center}
 \begin{tikzpicture}
-\node[box,text width=2.8cm] (ui) at (0,0) {Браузър\\редактор и чат};
-\node[box,text width=3.5cm] (app) at (4.6,0) {Java сървър\\агенти и правила};
-\node[box,text width=3.3cm] (db) at (10.2,0.8) {PostgreSQL\\данни и история};
-\node[box,text width=3.3cm] (tools) at (10.2,-0.8) {AI модел и\\Google Drive/Docs};
-\draw[arr] (ui)--(app);\draw[arr] (app.east)--(db.west);\draw[arr] (app.east)--(tools.west);
+\node[box,text width=3.0cm] (ui) at (0,0) {Уеб интерфейс\\React};
+\node[box,text width=3.0cm] (api) at (5.0,0) {API\\Spring Boot};
+\node[box,text width=3.0cm] (db) at (10.0,0) {PostgreSQL\\данни и задачи};
+\node[box,text width=3.0cm] (worker) at (5.0,-1.7) {AI worker\\Spring Boot};
+\node[box,text width=3.0cm] (tools) at (10.0,-1.7) {AI модел и\\Google Drive/Docs};
+\draw[arr] (ui)--(api);\draw[arr] (api)--(db);\draw[arr] (worker)--(api);\draw[arr] (worker)--(tools);
 \end{tikzpicture}
 \end{center}
-\sectionline{Технологии}
-\entry{Java и Spring Boot}{управляват задачите и поканите. Spring Security проверява кой е влязъл и какво може да отвори.}
-\entry{Thymeleaf, HTML, CSS и JavaScript}{изграждат страниците, чата и визуалния редактор.}
-\entry{PostgreSQL}{пази профилите, агентите, разговорите и задачите. Отделен слой в Java чете и записва данните.}
+\sectionline{Контейнери и клъстер}
+Интерфейсът (React, TypeScript и Vite), API и worker услугата ще се пакетират в отделни Docker образи. Ще ги разположа в Kubernetes клъстер. PostgreSQL ще използва постоянен том, за да запази данните при рестартиране.
+\par На защитата ще покажа възлите на клъстера, ще пусна две задачи и ще увелича броя на worker копията от едно на две. По номера на задачата и името на изпълняващия pod ще се вижда кое копие е поело всяка задача.
 \begin{center}
 \begin{tikzpicture}
 \node[box,text width=2.9cm] (u) at (0,0) {Потребител};
